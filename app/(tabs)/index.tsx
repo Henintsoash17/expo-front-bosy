@@ -1,28 +1,65 @@
-import { StyleSheet, Text, View, TouchableOpacity } from "react-native";
-import { Link } from "expo-router";
-import { useColorScheme } from "../../hooks/useColorScheme";
-import { Colors } from "../../constants/Colors";
+import React, { useState, useCallback } from 'react';
+import { View, StyleSheet, Modal, TouchableOpacity } from 'react-native';
+import MaterielListView from '../../components/MaterielListView';
+import AddMaterielForm from '../../components/AddMaterielForm';
+import { Ionicons } from '@expo/vector-icons';
 
-export default function Index() {
-  const colorScheme = useColorScheme();
-  
+export default function MaterielScreen() {
+  const [refreshing, setRefreshing] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
+  const [formVisible, setFormVisible] = useState(false);
+
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+    // Forcer le rechargement des composants en changeant la clé
+    setRefreshKey(prevKey => prevKey + 1);
+    setRefreshing(false);
+  }, []);
+
+  const handleMaterielAdded = () => {
+    // Rafraîchir la liste après l'ajout d'un matériel
+    onRefresh();
+    // Fermer le formulaire
+    setFormVisible(false);
+  };
+
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Gestion de Matériel</Text>
-      <Text style={styles.description}>
-        Application pour gérer l'inventaire des matériels
-      </Text>
-      
-      <Link href="/materiel" asChild>
+      <View style={styles.content}>
+        <MaterielListView 
+          key={refreshKey}
+          refreshing={refreshing} 
+          onRefresh={onRefresh} 
+        />
+        
+        {/* Bouton flottant pour ouvrir le formulaire */}
         <TouchableOpacity 
-          style={[
-            styles.button, 
-            { backgroundColor: Colors[colorScheme ?? 'light'].tint }
-          ]}
+          style={styles.addButton}
+          onPress={() => setFormVisible(true)}
         >
-          <Text style={styles.buttonText}>Accéder à l'application</Text>
+          <Ionicons name="add" size={24} color="white" />
         </TouchableOpacity>
-      </Link>
+        
+        {/* Modal pour le formulaire d'ajout */}
+        <Modal
+          animationType="slide"
+          transparent={true}
+          visible={formVisible}
+          onRequestClose={() => setFormVisible(false)}
+        >
+          <View style={styles.modalOverlay}>
+            <View style={styles.modalContent}>
+              <AddMaterielForm onMaterielAdded={handleMaterielAdded} />
+              <TouchableOpacity 
+                style={styles.closeButton}
+                onPress={() => setFormVisible(false)}
+              >
+                <Ionicons name="close" size={20} color="white" />
+              </TouchableOpacity>
+            </View>
+          </View>
+        </Modal>
+      </View>
     </View>
   );
 }
@@ -30,31 +67,54 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 20,
+    backgroundColor: '#f5f5f5',
   },
-  title: {
-    fontSize: 28,
-    fontWeight: "bold",
-    marginBottom: 16,
+  content: {
+    flex: 1,
+    padding: 0, // Suppression du padding pour utiliser tout l'espace
   },
-  description: {
-    fontSize: 18,
-    textAlign: "center",
-    marginBottom: 40,
-    color: "#666",
+  addButton: {
+    position: 'absolute',
+    right: 16,
+    bottom: 16,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: '#2196F3',
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 5,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
   },
-  button: {
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    borderRadius: 8,
-    alignItems: "center",
-    justifyContent: "center",
+  modalOverlay: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    padding: 16,
   },
-  buttonText: {
-    color: "red",
-    fontSize: 16,
-    fontWeight: "bold",
+  modalContent: {
+    width: '90%',
+    maxWidth: 400,
+    position: 'relative',
+  },
+  closeButton: {
+    position: 'absolute',
+    top: -8,
+    right: -8,
+    backgroundColor: '#F44336',
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 5,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
   },
 });
