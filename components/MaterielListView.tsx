@@ -261,13 +261,13 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
                   style={[styles.button, styles.editButton]} 
                   onPress={() => handleEdit(item)}
                 >
-                  <Text style={styles.buttonText}>Modifier</Text>
+                  <Ionicons name="pencil" size={16} color="white" />
                 </TouchableOpacity>
                 <TouchableOpacity 
                   style={[styles.button, styles.deleteButton]} 
                   onPress={() => handleDelete(item.id)}
                 >
-                  <Text style={styles.buttonText}>Supprimer</Text>
+                  <Ionicons name="trash" size={16} color="white" />
                 </TouchableOpacity>
               </View>
             </View>
@@ -303,6 +303,14 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
       >
         <View style={styles.centeredView}>
           <View style={[styles.modalView, getModalShadowStyle()]}>
+            {/* Ajout du bouton de fermeture */}
+            <TouchableOpacity 
+              style={styles.closeButton}
+              onPress={() => setModalVisible(false)}
+            >
+              <Ionicons name="close" size={24} color="#666" />
+            </TouchableOpacity>
+            
             <Text style={styles.modalTitle}>Modifier le matériel</Text>
             
             <Text style={styles.label}>Désignation</Text>
@@ -363,12 +371,12 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
   container: {
     flex: 1,
     backgroundColor: '#f5f5f5',
-    paddingTop: 8, // Ajout d'un petit padding en haut pour remplacer la bannière
+    paddingTop: 16,
   },
   header: {
-    fontSize: 20, // Taille réduite
+    fontSize: 22,
     fontWeight: 'bold',
-    marginBottom: 12,
+    marginBottom: 16,
     textAlign: 'center',
   },
   loadingContainer: {
@@ -378,15 +386,15 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
   },
   loading: {
     textAlign: 'center',
-    marginTop: 8,
-    fontSize: 14, // Taille réduite
+    marginTop: 10,
+    fontSize: 16,
   },
   list: {
     flex: 1,
   },
   listContent: {
-    paddingHorizontal: 12,
-    paddingBottom: 16,
+    paddingHorizontal: 16,
+    paddingBottom: 24,
   },
   emptyList: {
     flex: 1,
@@ -394,16 +402,16 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
     alignItems: 'center',
   },
   emptyText: {
-    fontSize: 14, // Taille réduite
+    fontSize: 16,
     color: '#666',
     textAlign: 'center',
-    marginTop: 16,
+    marginTop: 20,
   },
   item: {
     backgroundColor: 'white',
-    padding: 12, // Padding réduit
-    marginVertical: 6, // Marge réduite
-    borderRadius: 6, // Rayon réduit
+    padding: 16,
+    marginVertical: 8,
+    borderRadius: 8,
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
@@ -411,25 +419,28 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
     flex: 1,
   },
   title: {
-    fontSize: 16, // Taille réduite
+    fontSize: 18,
     fontWeight: 'bold',
-    marginBottom: 3,
+    marginBottom: 6,
   },
   actions: {
     flexDirection: 'column',
     justifyContent: 'center',
+    marginLeft: 10,
   },
   button: {
-    padding: 6, // Padding réduit
-    borderRadius: 4,
-    marginVertical: 3, // Marge réduite
+    padding: 10,
+    borderRadius: 10,
+    marginVertical: 4,
     alignItems: 'center',
-    minWidth: 70, // Largeur réduite
+    justifyContent: 'center',
+    width: 40,
+    height: 40,
   },
   buttonText: {
     color: 'white',
     fontWeight: 'bold',
-    fontSize: 12, // Taille réduite
+    fontSize: 14,
   },
   editButton: {
     backgroundColor: '#4CAF50',
@@ -451,14 +462,14 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
   },
   statsContainer: {
     backgroundColor: 'white',
-    padding: 12, // Padding réduit
-    marginVertical: 12, // Marge réduite
-    borderRadius: 6, // Rayon réduit
+    padding: 16,
+    marginVertical: 16,
+    borderRadius: 8,
   },
   statsHeader: {
-    fontSize: 16, // Taille réduite
+    fontSize: 18,
     fontWeight: 'bold',
-    marginBottom: 6, // Marge réduite
+    marginBottom: 10,
     textAlign: 'center',
   },
   statsRow: {
@@ -470,11 +481,11 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
     alignItems: 'center',
   },
   statValue: {
-    fontSize: 16, // Taille réduite
+    fontSize: 18,
     fontWeight: 'bold',
   },
   statLabel: {
-    fontSize: 11, // Taille réduite
+    fontSize: 14,
     color: '#757575',
   },
   centeredView: {
@@ -484,42 +495,42 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
   },
   modalView: {
-    width: '80%',
+    width: '85%',
     backgroundColor: 'white',
-    borderRadius: 8,
-    padding: 16, // Padding réduit
+    borderRadius: 10,
+    padding: 20,
   },
   modalTitle: {
-    fontSize: 18, // Taille réduite
+    fontSize: 20,
     fontWeight: 'bold',
-    marginBottom: 12, // Marge réduite
+    marginBottom: 16,
     textAlign: 'center',
   },
   label: {
-    fontSize: 14, // Taille réduite
-    marginBottom: 3, // Marge réduite
+    fontSize: 16,
+    marginBottom: 6,
     fontWeight: 'bold',
   },
   input: {
     borderWidth: 1,
     borderColor: '#ddd',
-    borderRadius: 4,
-    padding: 6, // Padding réduit
-    marginBottom: 12, // Marge réduite
-    fontSize: 14, // Taille réduite
+    borderRadius: 6,
+    padding: 10,
+    marginBottom: 16,
+    fontSize: 16,
   },
   pickerContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 12, // Marge réduite
+    marginBottom: 16,
   },
   pickerOption: {
-    padding: 6, // Padding réduit
+    padding: 10,
     borderWidth: 1,
     borderColor: '#ddd',
-    borderRadius: 4,
+    borderRadius: 6,
     flex: 1,
-    marginHorizontal: 3, // Marge réduite
+    marginHorizontal: 4,
     alignItems: 'center',
   },
   pickerOptionSelected: {
@@ -528,49 +539,51 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
   },
   pickerText: {
     color: '#333',
-    fontSize: 13, // Taille réduite
+    fontSize: 14,
   },
   pickerTextSelected: {
     color: 'white',
     fontWeight: 'bold',
-    fontSize: 13, // Taille réduite
+    fontSize: 14,
   },
   modalButtons: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 12, // Marge réduite
+    marginTop: 16,
   },
   cancelButton: {
     backgroundColor: '#9E9E9E',
     flex: 1,
-    marginRight: 6, // Marge réduite
+    marginRight: 8,
+    padding: 12,
   },
   saveButton: {
     backgroundColor: '#2196F3',
     flex: 1,
-    marginLeft: 6, // Marge réduite
+    marginLeft: 8,
+    padding: 12,
   },
   errorContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 16, // Padding réduit
+    padding: 20,
   },
   errorText: {
-    fontSize: 14, // Taille réduite
+    fontSize: 16,
     color: '#F44336',
     textAlign: 'center',
-    marginBottom: 16, // Marge réduite
+    marginBottom: 20,
   },
   retryButton: {
     backgroundColor: '#2196F3',
-    padding: 8, // Padding réduit
-    borderRadius: 4,
+    padding: 12,
+    borderRadius: 6,
   },
   retryButtonText: {
     color: 'white',
     fontWeight: 'bold',
-    fontSize: 13, // Taille réduite
+    fontSize: 16,
   },
   addButton: {
     position: 'absolute',
@@ -583,6 +596,13 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
     justifyContent: 'center',
     alignItems: 'center',
     ...getModalShadowStyle(),
+  },
+  closeButton: {
+    position: 'absolute',
+    right: 10,
+    top: 10,
+    zIndex: 1,
+    padding: 5,
   },
 });
 
