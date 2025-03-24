@@ -11,22 +11,22 @@ const PieChartView = ({ stats }: { stats: { bon: number; mauvais: number; abime:
       name: 'Bon',
       population: stats.bon || 0,
       color: '#4CAF50',
-      legendFontColor: '#7F7F7F',
-      legendFontSize: 15,
+      legendFontColor: '#333',
+      legendFontSize: 14,
     },
     {
       name: 'Mauvais',
       population: stats.mauvais || 0,
       color: '#F44336',
-      legendFontColor: '#7F7F7F',
-      legendFontSize: 15,
+      legendFontColor: '#333',
+      legendFontSize: 14,
     },
     {
       name: 'Abimé',
       population: stats.abime || 0,
       color: '#FF9800',
-      legendFontColor: '#7F7F7F',
-      legendFontSize: 15,
+      legendFontColor: '#333',
+      legendFontSize: 14,
     },
   ];
 

@@ -14,6 +14,7 @@ import {
 } from 'react-native';
 import { fetchMateriels, updateMateriel, deleteMateriel, fetchStats } from '../api/materieelApi';
 import PieChartView from './PieChartView';
+import { Ionicons } from '@expo/vector-icons';
 
 interface Materiel {
   id: number;
@@ -48,10 +49,7 @@ const getShadowStyle = () => {
       elevation: 2,
     };
   } else {
-    // Web
     return {
-      // Ne pas utiliser boxShadow directement
-      // Utiliser des propriétés CSS standard
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 1 },
       shadowOpacity: 0.2,
@@ -73,9 +71,7 @@ const getModalShadowStyle = () => {
       elevation: 5,
     };
   } else {
-    // Web
     return {
-      // Ne pas utiliser boxShadow directement
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.25,
@@ -94,6 +90,7 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
   const [quantite, setQuantite] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [addFormVisible, setAddFormVisible] = useState<boolean>(false);
 
   const loadData = async (): Promise<void> => {
     try {
@@ -199,16 +196,24 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
     <>
       <View style={[styles.statsContainer, getShadowStyle()]}>
         <Text style={styles.statsHeader}>Statistiques</Text>
-        <Text style={styles.statsText}>Quantité totale: {stats.total}</Text>
-        <Text style={styles.statsText}>
-          Matériels en bon état: <Text style={styles.etatBon}>{stats.bon}</Text>
-        </Text>
-        <Text style={styles.statsText}>
-          Matériels en mauvais état: <Text style={styles.etatMauvais}>{stats.mauvais}</Text>
-        </Text>
-        <Text style={styles.statsText}>
-          Matériels abimés: <Text style={styles.etatAbime}>{stats.abime}</Text>
-        </Text>
+        <View style={styles.statsRow}>
+          <View style={styles.statItem}>
+            <Text style={styles.statValue}>{stats.total}</Text>
+            <Text style={styles.statLabel}>Total</Text>
+          </View>
+          <View style={styles.statItem}>
+            <Text style={[styles.statValue, styles.etatBon]}>{stats.bon}</Text>
+            <Text style={styles.statLabel}>Bon</Text>
+          </View>
+          <View style={styles.statItem}>
+            <Text style={[styles.statValue, styles.etatMauvais]}>{stats.mauvais}</Text>
+            <Text style={styles.statLabel}>Mauvais</Text>
+          </View>
+          <View style={styles.statItem}>
+            <Text style={[styles.statValue, styles.etatAbime]}>{stats.abime}</Text>
+            <Text style={styles.statLabel}>Abîmé</Text>
+          </View>
+        </View>
       </View>
       
       <PieChartView stats={stats} />
@@ -282,6 +287,14 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
         />
       )}
       
+      {/* Bouton flottant pour ajouter */}
+      <TouchableOpacity 
+        style={styles.addButton}
+        onPress={() => setAddFormVisible(true)}
+      >
+        <Ionicons name="add" size={24} color="white" />
+      </TouchableOpacity>
+      
       <Modal
         animationType="slide"
         transparent={true}
@@ -350,11 +363,12 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
   container: {
     flex: 1,
     backgroundColor: '#f5f5f5',
+    paddingTop: 8, // Ajout d'un petit padding en haut pour remplacer la bannière
   },
   header: {
-    fontSize: 24,
+    fontSize: 20, // Taille réduite
     fontWeight: 'bold',
-    marginBottom: 16,
+    marginBottom: 12,
     textAlign: 'center',
   },
   loadingContainer: {
@@ -364,14 +378,15 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
   },
   loading: {
     textAlign: 'center',
-    marginTop: 10,
-    fontSize: 16,
+    marginTop: 8,
+    fontSize: 14, // Taille réduite
   },
   list: {
     flex: 1,
   },
   listContent: {
-    paddingBottom: 20,
+    paddingHorizontal: 12,
+    paddingBottom: 16,
   },
   emptyList: {
     flex: 1,
@@ -379,16 +394,16 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
     alignItems: 'center',
   },
   emptyText: {
-    fontSize: 16,
+    fontSize: 14, // Taille réduite
     color: '#666',
     textAlign: 'center',
-    marginTop: 20,
+    marginTop: 16,
   },
   item: {
     backgroundColor: 'white',
-    padding: 16,
-    marginVertical: 8,
-    borderRadius: 8,
+    padding: 12, // Padding réduit
+    marginVertical: 6, // Marge réduite
+    borderRadius: 6, // Rayon réduit
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
@@ -396,24 +411,25 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
     flex: 1,
   },
   title: {
-    fontSize: 18,
+    fontSize: 16, // Taille réduite
     fontWeight: 'bold',
-    marginBottom: 4,
+    marginBottom: 3,
   },
   actions: {
     flexDirection: 'column',
     justifyContent: 'center',
   },
   button: {
-    padding: 8,
+    padding: 6, // Padding réduit
     borderRadius: 4,
-    marginVertical: 4,
+    marginVertical: 3, // Marge réduite
     alignItems: 'center',
-    minWidth: 80,
+    minWidth: 70, // Largeur réduite
   },
   buttonText: {
     color: 'white',
     fontWeight: 'bold',
+    fontSize: 12, // Taille réduite
   },
   editButton: {
     backgroundColor: '#4CAF50',
@@ -435,18 +451,31 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
   },
   statsContainer: {
     backgroundColor: 'white',
-    padding: 16,
-    marginVertical: 16,
-    borderRadius: 8,
+    padding: 12, // Padding réduit
+    marginVertical: 12, // Marge réduite
+    borderRadius: 6, // Rayon réduit
   },
   statsHeader: {
-    fontSize: 18,
+    fontSize: 16, // Taille réduite
     fontWeight: 'bold',
-    marginBottom: 8,
+    marginBottom: 6, // Marge réduite
+    textAlign: 'center',
   },
-  statsText: {
-    fontSize: 16,
-    marginVertical: 4,
+  statsRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+  },
+  statItem: {
+    alignItems: 'center',
+  },
+  statValue: {
+    fontSize: 16, // Taille réduite
+    fontWeight: 'bold',
+  },
+  statLabel: {
+    fontSize: 11, // Taille réduite
+    color: '#757575',
   },
   centeredView: {
     flex: 1,
@@ -458,39 +487,39 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
     width: '80%',
     backgroundColor: 'white',
     borderRadius: 8,
-    padding: 20,
+    padding: 16, // Padding réduit
   },
   modalTitle: {
-    fontSize: 20,
+    fontSize: 18, // Taille réduite
     fontWeight: 'bold',
-    marginBottom: 16,
+    marginBottom: 12, // Marge réduite
     textAlign: 'center',
   },
   label: {
-    fontSize: 16,
-    marginBottom: 4,
+    fontSize: 14, // Taille réduite
+    marginBottom: 3, // Marge réduite
     fontWeight: 'bold',
   },
   input: {
     borderWidth: 1,
     borderColor: '#ddd',
     borderRadius: 4,
-    padding: 8,
-    marginBottom: 16,
-    fontSize: 16,
+    padding: 6, // Padding réduit
+    marginBottom: 12, // Marge réduite
+    fontSize: 14, // Taille réduite
   },
   pickerContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 16,
+    marginBottom: 12, // Marge réduite
   },
   pickerOption: {
-    padding: 8,
+    padding: 6, // Padding réduit
     borderWidth: 1,
     borderColor: '#ddd',
     borderRadius: 4,
     flex: 1,
-    marginHorizontal: 4,
+    marginHorizontal: 3, // Marge réduite
     alignItems: 'center',
   },
   pickerOptionSelected: {
@@ -499,46 +528,61 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
   },
   pickerText: {
     color: '#333',
+    fontSize: 13, // Taille réduite
   },
   pickerTextSelected: {
     color: 'white',
     fontWeight: 'bold',
+    fontSize: 13, // Taille réduite
   },
   modalButtons: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 16,
+    marginTop: 12, // Marge réduite
   },
   cancelButton: {
     backgroundColor: '#9E9E9E',
     flex: 1,
-    marginRight: 8,
+    marginRight: 6, // Marge réduite
   },
   saveButton: {
     backgroundColor: '#2196F3',
     flex: 1,
-    marginLeft: 8,
+    marginLeft: 6, // Marge réduite
   },
   errorContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 20,
+    padding: 16, // Padding réduit
   },
   errorText: {
-    fontSize: 16,
+    fontSize: 14, // Taille réduite
     color: '#F44336',
     textAlign: 'center',
-    marginBottom: 20,
+    marginBottom: 16, // Marge réduite
   },
   retryButton: {
     backgroundColor: '#2196F3',
-    padding: 10,
+    padding: 8, // Padding réduit
     borderRadius: 4,
   },
   retryButtonText: {
     color: 'white',
     fontWeight: 'bold',
+    fontSize: 13, // Taille réduite
+  },
+  addButton: {
+    position: 'absolute',
+    right: 16, // Position réduite
+    bottom: 16, // Position réduite
+    width: 48, // Taille réduite
+    height: 48, // Taille réduite
+    borderRadius: 24, // Rayon réduit
+    backgroundColor: '#2196F3',
+    justifyContent: 'center',
+    alignItems: 'center',
+    ...getModalShadowStyle(),
   },
 });
 
