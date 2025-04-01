@@ -503,11 +503,11 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   etatMauvais: {
-    color: 'red',
+    color: 'orange',
     fontWeight: 'bold',
   },
   etatAbime: {
-    color: 'orange',
+    color: 'red',
     fontWeight: 'bold',
   },
   statsContainer: {
