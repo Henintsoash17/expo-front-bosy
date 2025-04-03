@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from 'react';
 import { View, StyleSheet, Modal, TouchableOpacity } from 'react-native';
-import MaterielListView from '../../components/MaterielListView';
-import AddMaterielForm from '../../components/AddMaterielForm';
+import MaterielListView from '../components/MaterielListView';
+import AddMaterielForm from '../components/AddMaterielForm';
 import { Ionicons } from '@expo/vector-icons';
 
 export default function MaterielScreen() {
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    padding: 0, // Suppression du padding pour utiliser tout l'espace
+    padding: 0,
   },
   addButton: {
     position: 'absolute',

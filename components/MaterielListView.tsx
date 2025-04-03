@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   View, 
   Text, 
@@ -10,11 +10,13 @@ import {
   TextInput,
   RefreshControl,
   Platform,
-  ActivityIndicator
+  ActivityIndicator,
+  Animated
 } from 'react-native';
 import { fetchMateriels, updateMateriel, deleteMateriel, fetchStats } from '../api/materieelApi';
 import PieChartView from './PieChartView';
 import { Ionicons } from '@expo/vector-icons';
+import { getSocket, initSocket } from '../api/socketService';
 
 interface Materiel {
   id: number;
@@ -91,6 +93,9 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [addFormVisible, setAddFormVisible] = useState<boolean>(false);
+  
+  // Animation references
+  const animatedValues = useRef<{[key: number]: Animated.Value}>({});
 
   const loadData = async (): Promise<void> => {
     try {
@@ -101,6 +106,9 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
         fetchMateriels(),
         fetchStats()
       ]);
+      
+      // Reset animation values for new data
+      animatedValues.current = {};
       
       setMateriels(materielData);
       setStats(statsData);
@@ -113,7 +121,22 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
   };
 
   useEffect(() => {
+    // Initialiser la connexion socket
+    const socket = initSocket();
+    
+    // Charger les données initiales
     loadData();
+    
+    // Écouter les mises à jour en temps réel
+    socket.on('materiels-updated', () => {
+      console.log('Mise à jour des matériels reçue');
+      loadData();
+    });
+    
+    // Nettoyage à la destruction du composant
+    return () => {
+      socket.off('materiels-updated');
+    };
   }, []);
 
   const handleEdit = (item: Materiel): void => {
@@ -228,6 +251,28 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
     ) : null
   );
 
+  // Animation function for each item
+  const getItemAnimation = (id: number) => {
+    if (!animatedValues.current[id]) {
+      animatedValues.current[id] = new Animated.Value(-500); // Start from left (outside screen)
+      
+      // Start animation with a delay based on item index
+      Animated.spring(animatedValues.current[id], {
+        toValue: 0,
+        friction: 5,
+        tension: 20,
+        delay: 150 * (id % 20), // Stagger effect, limit to avoid too much delay
+        useNativeDriver: true,
+      }).start();
+    }
+    
+    return {
+      transform: [
+        { translateX: animatedValues.current[id] }
+      ]
+    };
+  };
+
   if (error && !loading) {
     return (
       <View style={styles.errorContainer}>
@@ -249,8 +294,12 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
       ) : (
         <FlatList
           data={materiels}
-          renderItem={({ item }) => (
-            <View style={[styles.item, getShadowStyle()]}>
+          renderItem={({ item, index }) => (
+            <Animated.View style={[
+              styles.item, 
+              getShadowStyle(),
+              getItemAnimation(item.id)
+            ]}>
               <View style={styles.itemContent}>
                 <Text style={styles.title}>{item.design}</Text>
                 <Text>État: <Text style={getEtatStyle(item.etat)}>{item.etat}</Text></Text>
@@ -270,7 +319,7 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
                   <Ionicons name="trash" size={16} color="white" />
                 </TouchableOpacity>
               </View>
-            </View>
+            </Animated.View>
           )}
           keyExtractor={(item) => item.id.toString()}
           style={styles.list}
@@ -303,7 +352,6 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
       >
         <View style={styles.centeredView}>
           <View style={[styles.modalView, getModalShadowStyle()]}>
-            {/* Ajout du bouton de fermeture */}
             <TouchableOpacity 
               style={styles.closeButton}
               onPress={() => setModalVisible(false)}
@@ -367,7 +415,9 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
       </Modal>
     </View>
   );
-};const styles = StyleSheet.create({
+};
+
+const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f5f5f5',
@@ -430,7 +480,7 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
   },
   button: {
     padding: 10,
-    borderRadius: 10,
+    borderRadius: 24,
     marginVertical: 4,
     alignItems: 'center',
     justifyContent: 'center',
@@ -453,11 +503,11 @@ const MaterielListView: React.FC<MaterielListViewProps> = ({ refreshing: externa
     fontWeight: 'bold',
   },
   etatMauvais: {
-    color: 'red',
+    color: 'orange',
     fontWeight: 'bold',
   },
   etatAbime: {
-    color: 'orange',
+    color: 'red',
     fontWeight: 'bold',
   },
   statsContainer: {

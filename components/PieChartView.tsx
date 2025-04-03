@@ -17,14 +17,14 @@ const PieChartView = ({ stats }: { stats: { bon: number; mauvais: number; abime:
     {
       name: 'Mauvais',
       population: stats.mauvais || 0,
-      color: '#F44336',
+      color: '#FF9800',
       legendFontColor: '#333',
       legendFontSize: 14,
     },
     {
       name: 'Abimé',
       population: stats.abime || 0,
-      color: '#FF9800',
+      color: '#F44336',
       legendFontColor: '#333',
       legendFontSize: 14,
     },

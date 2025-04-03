@@ -1,6 +1,6 @@
 import { Stack } from "expo-router";
-import { useColorScheme } from "../../hooks/useColorScheme";
-import { Colors } from "../../constants/Colors";
+import { useColorScheme } from "../hooks/useColorScheme";
+import { Colors } from "../constants/Colors";
 
 export default function MaterielLayout() {
   const colorScheme = useColorScheme();
@@ -15,12 +15,13 @@ export default function MaterielLayout() {
         headerTitleStyle: {
           fontWeight: 'bold',
         },
+
       }}
     >
       <Stack.Screen
         name="index"
         options={{
-          title: "Gestion de Matériel",
+          title: "Matériel",
         }}
       />
     </Stack>
