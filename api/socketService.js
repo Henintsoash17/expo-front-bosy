@@ -1,7 +1,7 @@
 import io from 'socket.io-client';
 
 // Définir l'URL directement ici pour éviter les dépendances circulaires
-const BASE_URL = 'http://192.168.88.237:3000';
+const BASE_URL = 'http://192.168.43.203:3000';
 
 // Crée une instance singleton du socket
 let socket;

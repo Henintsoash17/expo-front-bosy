@@ -3,7 +3,7 @@ import axios from 'axios';
 import { getSocket } from './socketService';
 
 // Exportez cette constante
-export const API_URL = 'http://192.168.88.237:3000/api';
+export const API_URL = 'http://192.168.43.203:3000/api';
 
 // Fonction utilitaire pour notifier les autres clients
 const notifyUpdate = () => {
